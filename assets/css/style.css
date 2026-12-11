@@ -1,0 +1,892 @@
+/* ==========================================================================
+   QUÀ TẶNG THÂN THƯƠNG PHƯƠNG (NGUYỄN THANH PHƯƠNG)
+   Kiến trúc 6 Nguyên lý Thiết kế Truyền thống & Bảng màu Ánh Trăng (60-30-10)
+   ========================================================================== */
+
+:root {
+  /* Bảng màu 60 - 30 - 10 */
+  --bg-moonlight: #FAF8F4;      /* 60% Kem Nguyệt Quang */
+  --bg-silk: #FFFFFF;           /* 60% Trắng Lụa Sứ */
+  --jade-deep: #143632;         /* 30% Xanh Ngọc Bích Trầm */
+  --ink-brown: #231F1E;         /* 30% Nâu Mực Trầm */
+  --ink-muted: #524B47;
+  --gold-champagne: #C59B27;    /* 10% Vàng Kim Sa Champagne */
+  --gold-soft: rgba(197, 155, 39, 0.22);
+  --gold-glow: rgba(197, 155, 39, 0.35);
+
+  /* Hệ chữ & Tỷ lệ vàng (1.618) */
+  --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-body: 'Be Vietnam Pro', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --base-size: 18px;
+  --scale-ratio: 1.618;
+
+  /* Hệ lưới 12 cột */
+  --grid-max: 1200px;
+  --grid-gutter: 28px;
+  --radius-card: 16px;
+  --shadow-editorial: 0 20px 50px rgba(20, 54, 50, 0.08);
+  --transition-4d: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--base-size);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-moonlight);
+  color: var(--ink-brown);
+  line-height: 1.78;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(197, 155, 39, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(20, 54, 50, 0.05) 0%, transparent 50%);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   THIỆP MỞ ĐẦU (WELCOME OVERLAY) - QUY TẮC 1/3 & CÂN BẰNG ĐỐI XỨNG
+   ========================================================================== */
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at 50% 33%, #1B4742 0%, var(--jade-deep) 65%, #0C2320 100%);
+  color: var(--bg-moonlight);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  transition: opacity 0.9s var(--transition-4d), transform 0.9s var(--transition-4d), visibility 0.9s;
+}
+
+.welcome-overlay.is-hidden {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-card {
+  position: relative;
+  max-width: 640px;
+  width: 100%;
+  padding: 56px 40px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(197, 155, 39, 0.45);
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+/* Góc viền nghệ thuật vàng kim */
+.welcome-card::before,
+.welcome-card::after {
+  content: '';
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-color: var(--gold-champagne);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.welcome-card::before {
+  top: 14px;
+  left: 14px;
+  border-width: 2px 0 0 2px;
+}
+
+.welcome-card::after {
+  bottom: 14px;
+  right: 14px;
+  border-width: 0 2px 2px 0;
+}
+
+.welcome-eyebrow {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--gold-champagne);
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.welcome-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--bg-silk);
+  margin-bottom: 18px;
+}
+
+.welcome-subtitle {
+  font-size: 1.02rem;
+  color: rgba(250, 248, 244, 0.88);
+  max-width: 460px;
+  margin: 0 auto 32px;
+}
+
+.btn-open-gift {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 36px;
+  background: linear-gradient(135deg, #D4AC38 0%, var(--gold-champagne) 55%, #A67E16 100%);
+  color: #14221F;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  box-shadow: 0 12px 30px rgba(197, 155, 39, 0.4);
+  transition: transform 0.35s var(--transition-4d), box-shadow 0.35s var(--transition-4d);
+}
+
+.btn-open-gift:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 38px rgba(197, 155, 39, 0.55);
+}
+
+.welcome-note {
+  margin-top: 22px;
+  font-size: 0.85rem;
+  color: rgba(250, 248, 244, 0.7);
+}
+
+/* ==========================================================================
+   THANH ĐIỀU KHIỂN TRÊN CÙNG (HEADER & TRỢ NĂNG)
+   ========================================================================== */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250, 248, 244, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gold-soft);
+}
+
+.top-bar-inner {
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--jade-deep);
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold-champagne);
+  box-shadow: 0 0 0 4px rgba(197, 155, 39, 0.18);
+}
+
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 54, 50, 0.2);
+  background: var(--bg-silk);
+  color: var(--jade-deep);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.ctrl-btn:hover {
+  border-color: var(--gold-champagne);
+  color: var(--ink-brown);
+  box-shadow: 0 4px 12px rgba(197, 155, 39, 0.15);
+}
+
+.ctrl-btn.is-playing {
+  background: var(--jade-deep);
+  color: var(--bg-moonlight);
+  border-color: var(--jade-deep);
+}
+
+.music-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-champagne);
+}
+
+.ctrl-btn.is-playing .music-pulse {
+  animation: pulse 1.4s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.6); opacity: 0.45; }
+}
+
+/* ==========================================================================
+   KHUNG SÂN KHẤU 6 TRANG LỘC (12-COLUMN EDITORIAL GRID)
+   ========================================================================== */
+.stage-wrapper {
+  max-width: var(--grid-max);
+  margin: 0 auto;
+  padding: 36px 24px 28px;
+}
+
+.pages-viewport {
+  position: relative;
+  min-height: 620px;
+}
+
+.loc-page {
+  display: none;
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+  transition: opacity 0.65s var(--transition-4d), transform 0.65s var(--transition-4d);
+}
+
+.loc-page.is-active {
+  display: block;
+  animation: pageEnter4D 0.7s var(--transition-4d) forwards;
+}
+
+@keyframes pageEnter4D {
+  from {
+    opacity: 0;
+    transform: translateY(20px) perspective(1000px) rotateX(2deg) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) perspective(1000px) rotateX(0deg) scale(1);
+  }
+}
+
+/* Hệ lưới 12 cột chuẩn tạp chí */
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--grid-gutter);
+  align-items: center;
+}
+
+/* Không gian âm & Thẻ nội dung */
+.editorial-card {
+  background: var(--bg-silk);
+  border: 1px solid var(--gold-soft);
+  border-radius: var(--radius-card);
+  padding: clamp(28px, 4vw, 52px);
+  box-shadow: var(--shadow-editorial);
+  position: relative;
+}
+
+/* Cân bằng đối xứng (Trang 1 & Trang 6) */
+.col-span-12 {
+  grid-column: span 12;
+}
+
+/* Tỷ lệ vàng 61.8% : 38.2% trên lưới 12 cột (~7 cột : 5 cột) */
+.col-golden-main {
+  grid-column: span 7;
+}
+
+.col-golden-side {
+  grid-column: span 5;
+}
+
+/* Đảo chiều bất đối xứng luân phiên */
+.order-swap .col-golden-main {
+  order: 2;
+}
+.order-swap .col-golden-side {
+  order: 1;
+}
+
+/* Phân cấp thị giác (Visual Hierarchy) */
+.category-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--gold-champagne);
+  margin-bottom: 14px;
+}
+
+.category-label::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--gold-champagne);
+}
+
+.display-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--jade-deep);
+  margin-bottom: 16px;
+}
+
+.page-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--jade-deep);
+  margin-bottom: 18px;
+}
+
+.pull-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--jade-deep);
+  padding: 14px 0 14px 20px;
+  border-left: 3px solid var(--gold-champagne);
+  margin: 22px 0;
+  background: linear-gradient(90deg, rgba(197, 155, 39, 0.06), transparent);
+}
+
+.body-copy {
+  font-size: 1rem;
+  color: var(--ink-brown);
+  margin-bottom: 16px;
+}
+
+.body-copy:last-child {
+  margin-bottom: 0;
+}
+
+.golden-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--gold-champagne), rgba(197, 155, 39, 0.15));
+  margin: 24px 0;
+}
+
+/* ==========================================================================
+   TRANG 1: CHÂN DUNG & ẢNH BÌA (CÂN BẰNG ĐỐI XỨNG + QUY TẮC 1/3)
+   ========================================================================== */
+.hero-symmetrical {
+  text-align: center;
+  padding: clamp(32px, 5vw, 60px) clamp(20px, 4vw, 48px);
+}
+
+.hero-cover-banner {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  height: 340px;
+  margin: 0 auto -86px;
+  border: 1px solid var(--gold-soft);
+}
+
+.hero-cover-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-avatar-wrap {
+  position: relative;
+  z-index: 2;
+  width: 176px;
+  height: 176px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  padding: 6px;
+  background: linear-gradient(135deg, var(--gold-champagne), #F4E4B0, var(--gold-champagne));
+  box-shadow: 0 16px 36px rgba(20, 54, 50, 0.22);
+}
+
+.hero-avatar-wrap img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  /* Quy tắc 1/3: tâm điểm ánh mắt nằm ở vùng 33% từ trên xuống */
+  object-position: 50% 33%;
+  border: 4px solid var(--bg-silk);
+}
+
+.hero-meta-pills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0 28px;
+}
+
+.meta-pill {
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: var(--bg-moonlight);
+  border: 1px solid var(--gold-soft);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--jade-deep);
+}
+
+/* ==========================================================================
+   KHUNG ẢNH TỶ LỆ VÀNG (1 : 1.618 & 1.618 : 1)
+   ========================================================================== */
+.golden-frame {
+  position: relative;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 1px solid var(--gold-soft);
+  background: var(--bg-silk);
+  padding: 10px;
+  box-shadow: var(--shadow-editorial);
+}
+
+.golden-frame-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  aspect-ratio: 1 / 1.25;
+}
+
+.golden-frame-inner.landscape {
+  aspect-ratio: 1.618 / 1;
+}
+
+.golden-frame-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 33%;
+  transition: transform 0.7s var(--transition-4d);
+}
+
+.golden-frame:hover .golden-frame-inner img {
+  transform: scale(1.03);
+}
+
+.frame-caption {
+  padding: 14px 8px 6px;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  text-align: center;
+  font-style: italic;
+}
+
+/* ==========================================================================
+   TRANG 4: PHÒNG TRƯNG BÀY KHOẢNH KHẮC & LIGHTBOX
+   ========================================================================== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.gallery-item {
+  background: var(--bg-silk);
+  border: 1px solid var(--gold-soft);
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 10px 28px rgba(20, 54, 50, 0.06);
+  cursor: pointer;
+  transition: transform 0.35s var(--transition-4d), border-color 0.35s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold-champagne);
+}
+
+.gallery-thumb {
+  border-radius: 9px;
+  overflow: hidden;
+  aspect-ratio: 1.618 / 1;
+}
+
+.gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 33%;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover .gallery-thumb img {
+  transform: scale(1.06);
+}
+
+.gallery-cap {
+  padding: 10px 6px 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--jade-deep);
+  text-align: center;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(12, 35, 32, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 880px;
+  width: 100%;
+  background: var(--bg-silk);
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid var(--gold-champagne);
+}
+
+.lightbox-content img {
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #111;
+}
+
+.lightbox-caption {
+  text-align: center;
+  padding: 12px 8px 4px;
+  font-weight: 600;
+  color: var(--jade-deep);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--gold-champagne);
+  color: #14221F;
+  font-size: 1.4rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================================================
+   TRANG 5: LỜI CHÚC CÓ VẦN ĐIỆU
+   ========================================================================== */
+.poem-box {
+  background: var(--bg-moonlight);
+  border: 1px solid var(--gold-soft);
+  border-radius: 12px;
+  padding: 26px 28px;
+  margin: 20px 0;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  line-height: 1.85;
+  color: var(--jade-deep);
+}
+
+/* ==========================================================================
+   TRANG 6: KẾT NỐI FACEBOOK & LỜI HẸN SUM VẦY
+   ========================================================================== */
+.connect-box {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.cta-group {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.btn-primary-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 30px;
+  border-radius: 999px;
+  background: var(--jade-deep);
+  color: var(--bg-moonlight);
+  border: 1px solid var(--gold-champagne);
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 12px 28px rgba(20, 54, 50, 0.2);
+  transition: transform 0.3s var(--transition-4d), background 0.3s ease;
+}
+
+.btn-primary-gold:hover {
+  transform: translateY(-2px);
+  background: #1C4B45;
+}
+
+.btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: var(--bg-silk);
+  color: var(--jade-deep);
+  border: 1.5px solid var(--gold-champagne);
+  font-weight: 700;
+  font-size: 0.96rem;
+  transition: all 0.25s ease;
+}
+
+.btn-outline-gold:hover {
+  background: rgba(197, 155, 39, 0.12);
+}
+
+/* ==========================================================================
+   THANH ĐIỀU HƯỚNG 6 TRANG LỘC
+   ========================================================================== */
+.page-nav-bar {
+  max-width: var(--grid-max);
+  margin: 10px auto 28px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.nav-arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--bg-silk);
+  border: 1px solid rgba(20, 54, 50, 0.22);
+  color: var(--jade-deep);
+  font-weight: 700;
+  font-size: 0.94rem;
+  transition: all 0.25s ease;
+}
+
+.nav-arrow-btn:hover:not(:disabled) {
+  border-color: var(--gold-champagne);
+  background: var(--jade-deep);
+  color: var(--bg-moonlight);
+}
+
+.nav-arrow-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.loc-dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.loc-dot-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--bg-silk);
+  border: 1px solid rgba(20, 54, 50, 0.14);
+  transition: all 0.25s ease;
+}
+
+.loc-dot-btn.is-active {
+  background: var(--jade-deep);
+  color: var(--gold-champagne);
+  border-color: var(--gold-champagne);
+}
+
+/* ==========================================================================
+   CHÂN TRANG WEB (FOOTER) - GIỮ NGUYÊN CHÍNH XÁC TỪNG KÝ TỰ
+   ========================================================================== */
+.site-footer {
+  background: var(--jade-deep);
+  color: var(--bg-moonlight);
+  border-top: 2px solid var(--gold-champagne);
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.footer-inner {
+  max-width: var(--grid-max);
+  margin: 0 auto;
+}
+
+.footer-message {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  font-weight: 600;
+  color: var(--bg-silk);
+  letter-spacing: 0.01em;
+  margin-bottom: 18px;
+}
+
+.footer-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(197, 155, 39, 0.55);
+  color: var(--bg-moonlight);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.25s ease;
+}
+
+.footer-action-btn:hover {
+  background: var(--gold-champagne);
+  color: #14221F;
+}
+
+/* Toast thông báo sao chép */
+.copy-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--jade-deep);
+  color: var(--bg-silk);
+  border: 1px solid var(--gold-champagne);
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 9800;
+}
+
+.copy-toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   RESPONSIVE: TABLET (2 CỘT) & MOBILE (1 CỘT, CHỐNG TRÀN LỀ NGANG)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .col-golden-main,
+  .col-golden-side {
+    grid-column: span 12;
+    order: initial !important;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .stage-wrapper {
+    padding: 20px 14px;
+  }
+
+  .top-bar-inner {
+    padding: 10px 14px;
+  }
+
+  .hero-cover-banner {
+    height: 190px;
+    margin: 0 auto -64px;
+  }
+
+  .hero-avatar-wrap {
+    width: 138px;
+    height: 138px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-nav-bar {
+    flex-direction: column;
+    padding: 0 14px;
+  }
+
+  .loc-dots {
+    order: -1;
+  }
+}
